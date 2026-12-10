@@ -102,9 +102,15 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
-    audio.primary.kona \
     audio.r_submix.default \
     audio.usbv2.default
+
+# A device that ships its own audio HAL must provide audio.primary.kona.so
+# itself: the sound trigger HAL registers its sessions with that file name.
+ifneq ($(TARGET_USES_PREBUILT_AUDIO_HAL),true)
+PRODUCT_PACKAGES += \
+    audio.primary.kona
+endif
 
 PRODUCT_PACKAGES += \
     liba2dpoffload \
